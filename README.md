@@ -20,7 +20,7 @@ Esta aplicação acrescenta essa parte, com etiquetas QR:
 - [x] Base de dados com fornecedores, moldes, encomendas e lista de materiais
 - [x] Lista de fornecedores
 - [x] Lista de moldes
-- [ ] Adicionar, editar e apagar fornecedores
+- [x] Adicionar, editar e apagar fornecedores
 - [ ] Lista de materiais de cada molde, ligada às encomendas
 - [ ] Encomendas atrasadas destacadas a vermelho
 - [ ] Etiquetas com QR code para imprimir
