@@ -11,14 +11,7 @@ $moldes = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fornecedores - Gestor de Encomendas</title>
-    <style>
-        body  { font-family: Arial, sans-serif; margin: 30px; color: #222; }
-        h1    { color: #1f4e79; }
-        table { border-collapse: collapse; width: 100%; max-width: 900px; }
-        th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
-        th    { background: #1f4e79; color: white; }
-        tr:nth-child(even) { background: #f2f6fa; }
-    </style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
     <h1>Moldes</h1>
