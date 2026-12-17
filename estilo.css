@@ -1,0 +1,60 @@
+/* Estilo comum a todas as páginas do Gestor de Encomendas */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+    color: #222;
+}
+
+h1 { color: #1f4e79; }
+
+/* Menu de navegação */
+nav { margin-bottom: 25px; }
+nav a {
+    margin-right: 15px;
+    color: #1f4e79;
+    font-weight: bold;
+    text-decoration: none;
+}
+nav a:hover { text-decoration: underline; }
+
+/* Tabelas */
+table { border-collapse: collapse; width: 100%; max-width: 1000px; }
+th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+th { background: #1f4e79; color: white; }
+tr:nth-child(even) { background: #f2f6fa; }
+
+/* Botões */
+.botao {
+    display: inline-block;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 4px;
+    background: #1f4e79;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    cursor: pointer;
+}
+.botao:hover   { background: #163a5a; }
+.botao.apagar  { background: #b42318; }
+.botao.apagar:hover { background: #8c1b12; }
+.botao.cinza   { background: #777; }
+
+/* Formulários */
+form.ficha { max-width: 500px; }
+form.ficha label { display: block; margin-top: 12px; font-weight: bold; }
+form.ficha input, form.ficha select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+form.ficha .acoes { margin-top: 20px; }
+
+/* Mensagens */
+.msg   { padding: 10px 14px; border-radius: 4px; margin-bottom: 15px; max-width: 1000px; }
+.ok    { background: #e3f4e1; color: #1e5b1a; }
+.erro  { background: #fdecea; color: #8c1b12; }
