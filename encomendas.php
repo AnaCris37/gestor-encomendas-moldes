@@ -1,9 +1,9 @@
 <?php
 require 'ligacao.php';
+require 'funcoes.php';
 
 // Lista de encomendas com o nome do fornecedor (JOIN) e os moldes a que se destinam.
-// As encomendas ligam-se aos moldes através da tabela pecas, por isso usamos LEFT JOIN
-// e GROUP_CONCAT para juntar as referências dos moldes numa só coluna.
+// Uma encomenda está ATRASADA quando já passou a data prevista e ainda não foi entregue.
 $sql = "
     SELECT e.id,
            f.nome                                   AS fornecedor,
@@ -14,37 +14,37 @@ $sql = "
            e.data_pedido,
            e.data_prevista,
            e.data_entrega,
-           e.estado
+           e.estado,
+           (e.data_entrega IS NULL
+            AND e.estado NOT IN ('Entregue', 'Cancelada')
+            AND e.data_prevista < CURDATE())        AS atrasada,
+           DATEDIFF(CURDATE(), e.data_prevista)     AS dias_atraso
     FROM encomendas e
     JOIN fornecedores f ON f.id = e.fornecedor_id
     LEFT JOIN pecas  p  ON p.encomenda_id = e.id
     LEFT JOIN moldes m  ON m.id = p.molde_id
     GROUP BY e.id, f.nome, e.data_pedido, e.data_prevista, e.data_entrega, e.estado
-    ORDER BY e.data_prevista
+    ORDER BY atrasada DESC, e.data_prevista
 ";
 $encomendas = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
-// Mostra uma data no formato português, ou um traço se estiver vazia
-function data_pt($data) {
-    return $data ? date('d/m/Y', strtotime($data)) : '—';
-}
+$total_atrasadas = array_sum(array_column($encomendas, 'atrasada'));
+$ok = $_GET['ok'] ?? '';
+
+$titulo = 'Encomendas';
+require 'cabecalho.php';
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fornecedores - Gestor de Encomendas</title>
-    <link rel="stylesheet" href="estilo.css">
-    <nav>
-        <a href="fornecedores.php">Fornecedores</a>
-        <a href="moldes.php">Moldes</a>
-        <a href="encomendas.php">Encomendas</a>
-    </nav>
-</head>
-<body>
     <h1>Encomendas a fornecedores</h1>
-    <p>Total: <?= count($encomendas) ?> encomendas</p>
+
+    <?php if ($ok): ?><p class="msg ok"><?= h($ok) ?></p><?php endif; ?>
+
+    <p>
+        <a class="botao" href="encomenda_form.php">+ Nova encomenda</a>
+        &nbsp; Total: <?= count($encomendas) ?> encomendas
+        <?php if ($total_atrasadas): ?>
+            &nbsp;·&nbsp; <span class="etiqueta-atraso"><?= $total_atrasadas ?> atrasada(s)</span>
+        <?php endif; ?>
+    </p>
 
     <table>
         <tr>
@@ -58,17 +58,21 @@ function data_pt($data) {
             <th>Estado</th>
         </tr>
         <?php foreach ($encomendas as $e): ?>
-        <tr>
+        <tr class="<?= $e['atrasada'] ? 'atrasada' : '' ?>">
             <td><?= $e['id'] ?></td>
-            <td><?= htmlspecialchars($e['fornecedor']) ?></td>
-            <td><?= htmlspecialchars($e['moldes'] ?? '—') ?></td>
+            <td><?= h($e['fornecedor']) ?></td>
+            <td><?= h($e['moldes']) ?: '—' ?></td>
             <td><?= $e['num_pecas'] ?></td>
             <td><?= data_pt($e['data_pedido']) ?></td>
-            <td><?= data_pt($e['data_prevista']) ?></td>
+            <td>
+                <?= data_pt($e['data_prevista']) ?>
+                <?php if ($e['atrasada']): ?>
+                    <br><strong><?= $e['dias_atraso'] ?> dia(s) de atraso</strong>
+                <?php endif; ?>
+            </td>
             <td><?= data_pt($e['data_entrega']) ?></td>
-            <td><?= htmlspecialchars($e['estado']) ?></td>
+            <td><?= h($e['estado']) ?></td>
         </tr>
         <?php endforeach; ?>
     </table>
-</body>
-</html>
+<?php require 'rodape.php'; ?>

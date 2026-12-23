@@ -1,19 +1,22 @@
 <?php
 require 'ligacao.php';
+require 'funcoes.php';
 
-// Vai buscar todos os fornecedores, por ordem alfabética
-$sql = 'SELECT referencia, cliente, data_entrega FROM moldes ORDER BY referencia';
+// Moldes, com a contagem das peças da lista de materiais e quantas já estão montadas
+$sql = "
+    SELECT m.id, m.referencia, m.cliente, m.data_entrega,
+           COUNT(p.id)                        AS total_pecas,
+           SUM(p.estado = 'Montada')          AS montadas
+    FROM moldes m
+    LEFT JOIN pecas p ON p.molde_id = m.id
+    GROUP BY m.id, m.referencia, m.cliente, m.data_entrega
+    ORDER BY m.referencia
+";
 $moldes = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
+
+$titulo = 'Moldes';
+require 'cabecalho.php';
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fornecedores - Gestor de Encomendas</title>
-<link rel="stylesheet" href="estilo.css">
-</head>
-<body>
     <h1>Moldes</h1>
     <p>Total: <?= count($moldes) ?> moldes</p>
 
@@ -22,16 +25,17 @@ $moldes = $pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);
             <th>Molde</th>
             <th>Cliente</th>
             <th>Prazo</th>
-         
+            <th>Peças montadas</th>
+            <th>Ações</th>
         </tr>
         <?php foreach ($moldes as $m): ?>
         <tr>
-            <td><?= htmlspecialchars($m['referencia']) ?></td>
-            <td><?= htmlspecialchars($m['cliente']) ?></td>
-            <td><?= date('d/m/Y', strtotime($m['data_entrega'])) ?></td>
-           
+            <td><?= h($m['referencia']) ?></td>
+            <td><?= h($m['cliente']) ?></td>
+            <td><?= data_pt($m['data_entrega']) ?></td>
+            <td><?= (int) $m['montadas'] ?> de <?= $m['total_pecas'] ?></td>
+            <td><a class="botao" href="molde_pecas.php?id=<?= $m['id'] ?>">Lista de materiais</a></td>
         </tr>
         <?php endforeach; ?>
     </table>
-</body>
-</html>
+<?php require 'rodape.php'; ?>

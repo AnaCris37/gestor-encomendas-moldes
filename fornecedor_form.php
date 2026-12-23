@@ -3,6 +3,7 @@
 // - Sem id no endereço  -> fornecedor novo  (INSERT)
 // - Com ?id=3           -> editar o nº 3    (UPDATE)
 require 'ligacao.php';
+require 'funcoes.php';
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
 $erros = [];
@@ -51,33 +52,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$fornecedor['nome'], $fornecedor['tipo'], $fornecedor['contacto'], $fornecedor['email']]);
             $mensagem = 'Fornecedor adicionado.';
         }
-        // Volta à lista com uma mensagem de sucesso
         header('Location: fornecedores.php?ok=' . urlencode($mensagem));
         exit;
     }
 }
 
+$tipos  = ['Aços', 'Normalizados', 'Tratamentos térmicos', 'Eletroerosão', 'Sistemas de injeção',
+           'Maquinação externa', 'Polimento', 'Texturização', 'Transportes', 'Outro'];
+// Se o fornecedor tiver um tipo que não está na lista, junta-o, para não se perder ao gravar
+if ($fornecedor['tipo'] !== '' && !in_array($fornecedor['tipo'], $tipos)) {
+    $tipos[] = $fornecedor['tipo'];
+}
 $titulo = $id > 0 ? 'Editar fornecedor' : 'Novo fornecedor';
-$tipos  = ['Aços', 'Normalizados', 'Tratamentos térmicos', 'Eletroerosão', 'Transportes', 'Outro'];
+require 'cabecalho.php';
 ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fornecedores - Gestor de Encomendas</title>
-    <link rel="stylesheet" href="estilo.css">
-    <nav>
-        <a href="fornecedores.php">Fornecedores</a>
-        <a href="moldes.php">Moldes</a>
-        <a href="encomendas.php">Encomendas</a>
-    </nav>
-</head>
-
     <h1><?= $titulo ?></h1>
 
     <?php foreach ($erros as $e): ?>
-        <p class="msg erro"><?= htmlspecialchars($e) ?></p>
+        <p class="msg erro"><?= h($e) ?></p>
     <?php endforeach; ?>
 
     <form class="ficha" method="post" action="fornecedor_form.php">
@@ -85,8 +77,7 @@ $tipos  = ['Aços', 'Normalizados', 'Tratamentos térmicos', 'Eletroerosão', 'T
         <input type="hidden" name="id" value="<?= $id ?>">
 
         <label for="nome">Nome *</label>
-        <input type="text" id="nome" name="nome" maxlength="100" required
-               value="<?= htmlspecialchars($fornecedor['nome']) ?>">
+        <input type="text" id="nome" name="nome" maxlength="100" required value="<?= h($fornecedor['nome']) ?>">
 
         <label for="tipo">Tipo</label>
         <select id="tipo" name="tipo">
@@ -97,17 +88,14 @@ $tipos  = ['Aços', 'Normalizados', 'Tratamentos térmicos', 'Eletroerosão', 'T
         </select>
 
         <label for="contacto">Contacto</label>
-        <input type="text" id="contacto" name="contacto" maxlength="20"
-               value="<?= htmlspecialchars($fornecedor['contacto'] ?? '') ?>">
+        <input type="text" id="contacto" name="contacto" maxlength="20" value="<?= h($fornecedor['contacto']) ?>">
 
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" maxlength="100"
-               value="<?= htmlspecialchars($fornecedor['email'] ?? '') ?>">
+        <input type="email" id="email" name="email" maxlength="100" value="<?= h($fornecedor['email']) ?>">
 
         <div class="acoes">
             <button type="submit" class="botao">Gravar</button>
             <a class="botao cinza" href="fornecedores.php">Cancelar</a>
         </div>
     </form>
-</body>
-</html>
+<?php require 'rodape.php'; ?>

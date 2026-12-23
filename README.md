@@ -21,8 +21,9 @@ Esta aplicação acrescenta essa parte, com etiquetas QR:
 - [x] Lista de fornecedores
 - [x] Lista de moldes
 - [x] Adicionar, editar e apagar fornecedores
-- [ ] Lista de materiais de cada molde, ligada às encomendas
-- [ ] Encomendas atrasadas destacadas a vermelho
+- [x] Lista de materiais de cada molde, ligada às encomendas
+- [x] Nova encomenda: escolher o fornecedor e as peças a encomendar
+- [x] Encomendas atrasadas destacadas a vermelho, com os dias de atraso
 - [ ] Etiquetas com QR code para imprimir
 - [ ] Página da peça (aberta pelo QR): chegada, localização e montagem
 - [ ] Composição do molde: percentagem montada e lista do que falta
@@ -60,8 +61,17 @@ Esta aplicação acrescenta essa parte, com etiquetas QR:
 gestor-encomendas/
 ├── base_dados.sql              # Criação das tabelas e dados de exemplo
 ├── ligacao.php                 # Ligação à base de dados (PDO)
+├── funcoes.php                 # Funções comuns (datas, estados)
+├── cabecalho.php / rodape.php  # Início e fim comuns a todas as páginas (menu)
+├── estilo.css                  # Aspeto comum a todas as páginas
 ├── fornecedores.php            # Lista de fornecedores
-├── moldes.php                  # Lista de moldes
+├── fornecedor_form.php         # Adicionar e editar fornecedores
+├── fornecedor_apagar.php       # Apagar fornecedores (só sem encomendas)
+├── moldes.php                  # Lista de moldes, com peças montadas
+├── molde_pecas.php             # Lista de materiais de um molde
+├── peca_apagar.php             # Apagar peças ainda por encomendar
+├── encomendas.php              # Encomendas, com as atrasadas a vermelho
+├── encomenda_form.php          # Nova encomenda com as peças escolhidas
 └── modelo_er_gestor_moldes.png # Modelo entidade-relação
 ```
 
@@ -71,6 +81,8 @@ gestor-encomendas/
 - Chaves estrangeiras e regras de unicidade (o mesmo número de peça não se repete no mesmo molde)
 - Ligar PHP a MySQL com PDO e mostrar dados numa página
 - Manter palavras-passe fora do repositório
+- Transações: gravar a encomenda e atualizar as peças de uma só vez
+- Reaproveitar código com `require` (cabeçalho, rodapé e funções comuns)
 
 ## Autora
 

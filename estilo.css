@@ -42,9 +42,9 @@ tr:nth-child(even) { background: #f2f6fa; }
 .botao.cinza   { background: #777; }
 
 /* Formulários */
-form.ficha { max-width: 500px; }
-form.ficha label { display: block; margin-top: 12px; font-weight: bold; }
-form.ficha input, form.ficha select {
+.ficha { max-width: 500px; }
+.ficha label { display: block; margin-top: 12px; font-weight: bold; }
+.ficha input, .ficha select {
     width: 100%;
     padding: 7px;
     margin-top: 4px;
@@ -52,9 +52,32 @@ form.ficha input, form.ficha select {
     border-radius: 4px;
     box-sizing: border-box;
 }
-form.ficha .acoes { margin-top: 20px; }
+.ficha .acoes { margin-top: 20px; }
 
 /* Mensagens */
 .msg   { padding: 10px 14px; border-radius: 4px; margin-bottom: 15px; max-width: 1000px; }
 .ok    { background: #e3f4e1; color: #1e5b1a; }
 .erro  { background: #fdecea; color: #8c1b12; }
+
+/* Encomendas atrasadas */
+tr.atrasada td { background: #fdecea; color: #8c1b12; }
+.etiqueta-atraso { font-weight: bold; color: #b42318; }
+
+/* Estados das peças (pequenas "pílulas" coloridas) */
+.estado { padding: 2px 8px; border-radius: 10px; font-size: 13px; white-space: nowrap; }
+.estado-por-encomendar { background: #eee;    color: #444; }
+.estado-encomendada    { background: #fff4d6; color: #7a5200; }
+.estado-recebida       { background: #e1effa; color: #0c447c; }
+.estado-montada        { background: #e3f4e1; color: #1e5b1a; }
+
+/* Caixa com o formulário de adicionar peça */
+.caixa { border: 1px solid #ccc; border-radius: 6px; padding: 15px 20px; margin: 25px 0; max-width: 960px; }
+.caixa h2 { margin-top: 0; color: #1f4e79; font-size: 18px; }
+.linha-campos { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.linha-campos label { display: flex; flex-direction: column; font-weight: bold; font-size: 14px; }
+.linha-campos input { padding: 6px; border: 1px solid #aaa; border-radius: 4px; margin-top: 4px; }
+
+/* Página de análises */
+pre { background: #f4f4f4; padding: 10px; border-radius: 4px; overflow-x: auto; font-size: 13px; }
+details summary { cursor: pointer; color: #1f4e79; margin-top: 10px; }
+.por-resolver { color: #777; font-style: italic; }
